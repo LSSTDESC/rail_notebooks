@@ -8,6 +8,7 @@ __pycache__/
 
 # Distribution / packaging
 .Python
+install_rail.py
 build/
 develop-eggs/
 dist/
