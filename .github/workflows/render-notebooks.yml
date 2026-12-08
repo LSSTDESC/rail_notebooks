@@ -41,11 +41,11 @@ jobs:
       if: always()
 
     
-    # Pull any changes that have been committed 
+    # Pull any changes that have been committed
     - name: Pull changes
       if: always()
       run: |
-        git pull
+        git pull --rebase --autostash origin main
         
     # Commit changes
     - name: Commit changes 
