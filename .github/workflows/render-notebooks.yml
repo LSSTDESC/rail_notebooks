@@ -23,37 +23,16 @@ jobs:
     
     # Set up and installation
     - uses: actions/checkout@v6
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v6
+    - name: Install rail
+      uses: ./.github/actions/install-rail
       with:
-        python-version: '3.10'
-    - name: System deps (MPI + build)
+        python-version: '3.14'
+    - name: Install notebook extras
       run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends \
-        build-essential libbz2-dev \
-        openmpi-bin libopenmpi-dev
-    - name: Install dependencies
-      run: |
-        cd ..
-        git clone https://github.com/LSSTDESC/rail.git
-        cd rail
+        pip install jupyter nbconvert
+        sudo apt-get install -y pandoc
 
-        # The following was copied from rail's CI (from main repo) on Jan 20, 2026:
-        python -m pip install --upgrade pip setuptools wheel
-        python -m pip install "numpy<2" cython
-        python -m pip install --upgrade --no-binary=mpi4py mpi4py
-        python -m pip install --no-build-isolation somoclu
-        python -m pip install --upgrade pip
-        pip install wheel numpy
-        pip install .[dev]
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-        # Extras, for notebooks:
-        pip install jupyter nbconvert # For notebooks
-        sudo apt-get install pandoc
-        
-        
     # Render notebooks
     - name: Render notebooks
       run: |

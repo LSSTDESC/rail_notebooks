@@ -16,19 +16,14 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v4
+    - name: Install rail
+      uses: ./.github/actions/install-rail
       with:
-        python-version: '3.10'
-    - name: Install dependencies
+        python-version: '3.14'
+    - name: Install docs requirements
       run: |
-        sudo apt-get update
-        python -m pip install --upgrade pip
         if [ -f docs/requirements.txt ]; then pip install -r docs/requirements.txt; fi
-        pip install .
-    - name: Install notebook requirements
-      run: |
-        sudo apt-get install pandoc
+        sudo apt-get install -y pandoc
     - name: Build docs
       run: |
         sphinx-build -T -E -b html -d docs/build/doctrees ./docs docs/build/html
